@@ -103,7 +103,7 @@ set expandtab
 " Theme
 """"""""""""""""""""""
 set background=dark
-" set termguicolors
+set termguicolors
 let g:quantum_black=1
 let g:airline_theme='quantum'
 colorscheme quantum

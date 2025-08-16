@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/ivan/.vimfiles/nvim/logs/.9a94504ac3d8ab0ecbf5a5c6f1f0ad7895f331f7-audit.json",
+    "files": [
+        {
+            "date": 1755394215690,
+            "name": "/home/ivan/.vimfiles/nvim/logs/mcp-puppeteer-2025-08-16.log",
+            "hash": "3b07dfd6008e2bd73a25c15f298198dfd31259bb5b75df1c48d3d28884d3317f"
+        }
+    ],
+    "hashType": "sha256"
+}

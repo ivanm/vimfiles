@@ -53,6 +53,14 @@ return {
               width = 0.6,
             },
           },
+          lsp_references = {
+            theme = "ivy",  -- Use ivy theme for references to show preview
+            previewer = true,  -- Enable preview
+            layout_config = {
+              height = 0.6,
+              preview_width = 0.6,
+            },
+          },
           lsp_workspace_symbols = {
             theme = "dropdown", 
             layout_config = {
@@ -94,10 +102,25 @@ return {
       
       -- Find All References
       vim.keymap.set("n", "<leader>,", function()
+        -- Get the first LSP client to ensure position encoding is set
+        local clients = vim.lsp.get_active_clients()
+        if #clients == 0 then
+          vim.notify("No LSP client active", vim.log.levels.WARN)
+          return
+        end
+        
         builtin.lsp_references({
           prompt_title = "🔗 Find References",
+          show_line = true,  -- Show line preview
+          jump_type = "never",  -- Always show Telescope, never jump directly
+          layout_strategy = "horizontal",
+          layout_config = {
+            preview_width = 0.6,
+            width = 0.9,
+            height = 0.8,
+          },
         })
-      end, { desc = "Find references" })
+      end, { desc = "Find references with preview" })
     end,
   },
   

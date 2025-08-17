@@ -5,23 +5,30 @@ return {
     lazy = false,
     priority = 1001,
   },
-
-  -- Dark Theme Configuration (Quantum)
   {
-    "tyrannicaltoucan/vim-quantum",
+    "folke/tokyonight.nvim",
     lazy = false,
-    priority = 1000,
+    priority = 1002,  -- Higher priority to load first
     config = function()
-      vim.g.quantum_black = 1
-      vim.g.airline_theme = "quantum"
-      vim.cmd("colorscheme quantum")
+      vim.cmd("colorscheme tokyonight-night")  -- or tokyonight-storm, tokyonight-day, tokyonight-moon
+      vim.g.airline_theme = "tokyonight"  -- Update airline theme too
     end,
   },
-
+  -- Dark Theme Configuration (Quantum) - Disabled
+  -- {
+  --   "tyrannicaltoucan/vim-quantum",
+  --   lazy = false,
+  --   priority = 1000,
+  --   config = function()
+  --     vim.g.quantum_black = 1
+  --     vim.g.airline_theme = "quantum"
+  --     vim.cmd("colorscheme quantum")
+  --   end,
+  -- },
   -- Status Line Enhancement (Airline)
   {
     "bling/vim-airline",
-    dependencies = { 
+    dependencies = {
       "vim-airline/vim-airline-themes",
       "tyrannicaltoucan/vim-quantum",
     },
@@ -47,12 +54,13 @@ return {
       }
       vim.g["airline#extensions#tabline#enabled"] = 0
       vim.g["airline#extensions#branch#enabled"] = 1
-      
+
       -- Apply Configuration Changes
       vim.cmd("AirlineRefresh")
-      
+
       -- MCP Server Connection Status Indicator
-      vim.g.airline_section_z = '%3p%% %l:%c%{($NVIM_LISTEN_ADDRESS == "/tmp/nvim" || (exists("v:servername") && v:servername == "/tmp/nvim")) ? " [mcp on]" : ""}'
+      vim.g.airline_section_z =
+        '%3p%% %l:%c%{($NVIM_LISTEN_ADDRESS == "/tmp/nvim" || (exists("v:servername") && v:servername == "/tmp/nvim")) ? " [mcp on]" : ""}'
     end,
   },
 

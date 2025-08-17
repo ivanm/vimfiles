@@ -1,7 +1,6 @@
 {
   "ale": { "branch": "master", "commit": "b415dddf9f7658ddaaa660785df5c96c02517452" },
   "alpha-nvim": { "branch": "main", "commit": "2b3cbcdd980cae1e022409289245053f62fb50f6" },
-  "csapprox": { "branch": "master", "commit": "7981dac51d8b6776985aa08cb7b5ee98ea7f2ddd" },
   "deoplete.nvim": { "branch": "master", "commit": "e5a47d4a2f0b2b6f568e708163e2354097e611c6" },
   "editorconfig-vim": { "branch": "master", "commit": "6a58b7c11f79c0e1d0f20533b3f42f2a11490cf8" },
   "fzf": { "branch": "master", "commit": "19a9296c47a5edab2b604abc948e666cb191c328" },
@@ -34,5 +33,6 @@
   "vim-solidity": { "branch": "master", "commit": "569bbbedc3898236d5912fed0caf114936112ae4" },
   "vim-twig": { "branch": "master", "commit": "869c05195086dd1af9fe39e49621f9f880b6f07c" },
   "vim-vue": { "branch": "master", "commit": "6ae8fa751fbe4c6605961d2309f8326873fa40a6" },
-  "vim-web-indent": { "branch": "master", "commit": "54deed9d8be918cec50f2a30b42330cca29b489f" }
+  "vim-web-indent": { "branch": "master", "commit": "54deed9d8be918cec50f2a30b42330cca29b489f" },
+  "vscode.nvim": { "branch": "main", "commit": "cb9df0873c10a21d05362455ae3bb355eadcef6b" }
 }

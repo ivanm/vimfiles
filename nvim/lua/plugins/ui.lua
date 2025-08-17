@@ -1,30 +1,28 @@
 return {
-  -- Terminal Color Approximation (CSApprox)
+  -- VSCode colorscheme
   {
-    "godlygeek/csapprox",
+    "Mofiqul/vscode.nvim",
     lazy = false,
-    priority = 1001,
-  },
-  {
-    "folke/tokyonight.nvim",
-    lazy = false,
-    priority = 1002,  -- Higher priority to load first
+    priority = 1003,
     config = function()
-      vim.cmd("colorscheme tokyonight-night")  -- or tokyonight-storm, tokyonight-day, tokyonight-moon
-      vim.g.airline_theme = "tokyonight"  -- Update airline theme too
+      vim.g.quantum_black = 1
+      vim.g.airline_theme = "vscode"
+      vim.cmd("colorscheme vscode")
     end,
   },
-  -- Dark Theme Configuration (Quantum) - Disabled
-  -- {
-  --   "tyrannicaltoucan/vim-quantum",
-  --   lazy = false,
-  --   priority = 1000,
-  --   config = function()
-  --     vim.g.quantum_black = 1
-  --     vim.g.airline_theme = "quantum"
-  --     vim.cmd("colorscheme quantum")
-  --   end,
-  -- },
+
+  -- Dark Theme Configuration (Quantum)
+  {
+    "tyrannicaltoucan/vim-quantum",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      -- vim.g.quantum_black = 1
+      -- vim.g.airline_theme = "quantum"
+      -- vim.cmd("colorscheme quantum")
+    end,
+  },
+
   -- Status Line Enhancement (Airline)
   {
     "bling/vim-airline",
@@ -72,12 +70,6 @@ return {
       vim.g.indent_guides_guide_size = 2
       vim.g.indent_guides_start_level = 1
     end,
-  },
-
-  -- Window Focus Visual Enhancement
-  {
-    "blueyed/vim-diminactive",
-    event = "VeryLazy",
   },
 
   -- Git Change Indicators in Sign Column

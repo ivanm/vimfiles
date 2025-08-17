@@ -20,6 +20,7 @@ map("i", "<C-V>", '<Left><C-O>"+p', opts)
 
 -- Line Duplication
 map("n", "<C-D>", '"aY"aP', opts)
+map("v", "<C-D>", '"ay"aP', opts)
 
 -- Code Commenting (Configured via Comment.nvim plugin)
 

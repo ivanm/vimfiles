@@ -12,16 +12,16 @@ return {
   },
 
   -- Dark Theme Configuration (Quantum)
-  {
-    "tyrannicaltoucan/vim-quantum",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      -- vim.g.quantum_black = 1
-      -- vim.g.airline_theme = "quantum"
-      -- vim.cmd("colorscheme quantum")
-    end,
-  },
+  -- {
+  --   "tyrannicaltoucan/vim-quantum",
+  --   lazy = true,
+  --   priority = 1000,
+  --   config = function()
+  --     -- vim.g.quantum_black = 1
+  --     -- vim.g.airline_theme = "quantum"
+  --     -- vim.cmd("colorscheme quantum")
+  --   end,
+  -- },
 
   -- Status Line Enhancement (Airline)
   {

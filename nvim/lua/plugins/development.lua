@@ -63,7 +63,8 @@ return {
   -- Comprehensive Language Pack (Polyglot)
   {
     "sheerun/vim-polyglot",
-    lazy = false,
+    lazy = true,
+    event = { "BufReadPost", "BufNewFile" },
     priority = 100,
     init = function()
       -- Selective Package Disabling for Compatibility

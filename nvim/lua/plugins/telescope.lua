@@ -19,22 +19,24 @@ return {
           selection_caret = " ➤ ",
           entry_prefix = "   ",
           
-          -- Layout Dimensions and Preview Configuration
+          -- Consistent FZF-like layout for all pickers
+          layout_strategy = "horizontal",
           layout_config = {
             horizontal = {
-              preview_width = 0.55,
-              results_width = 0.8,
+              preview_width = 0.6,
+              results_width = 0.4,
             },
             vertical = {
               mirror = false,
             },
-            width = 0.85,
-            height = 0.80,
+            width = 0.95,
+            height = 0.9,
             preview_cutoff = 120,
           },
           
-          -- Border Style Configuration
+          -- Border Style Configuration - Rounded like FZF
           borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
+          winblend = 0,
           
           -- Navigation Keybindings
           mappings = {
@@ -46,26 +48,36 @@ return {
           },
         },
         pickers = {
+          -- All pickers use the same consistent layout
           lsp_definitions = {
-            theme = "dropdown",
-            previewer = false,
+            layout_strategy = "horizontal",
             layout_config = {
-              width = 0.6,
+              preview_width = 0.6,
+              width = 0.95,
+              height = 0.9,
             },
+            show_line = true,
+            fname_width = 40,
           },
           lsp_references = {
-            theme = "ivy",  -- Use ivy theme for references to show preview
-            previewer = true,  -- Enable preview
+            layout_strategy = "horizontal",
             layout_config = {
-              height = 0.6,
               preview_width = 0.6,
+              width = 0.95,
+              height = 0.9,
             },
+            show_line = true,
+            fname_width = 40,
           },
           lsp_workspace_symbols = {
-            theme = "dropdown", 
+            layout_strategy = "horizontal",
             layout_config = {
-              width = 0.7,
+              preview_width = 0.6,
+              width = 0.95,
+              height = 0.9,
             },
+            show_line = true,
+            fname_width = 40,
           },
         },
       })
@@ -81,6 +93,13 @@ return {
         builtin.lsp_workspace_symbols({
           query = text,
           prompt_title = "🎯 Find Definition: " .. text,
+          show_line = true,
+          layout_strategy = "horizontal",
+          layout_config = {
+            preview_width = 0.6,
+            width = 0.95,
+            height = 0.9,
+          },
         })
       end, { desc = "Find definition of selected text" })
       
@@ -95,8 +114,14 @@ return {
         
         builtin.lsp_definitions({
           prompt_title = "📍 Go to Definition",
-          show_line = false,  -- Disable line preview for cleaner view
+          show_line = true,  -- Show line preview like FZF
           jump_type = "never",  -- Force Telescope picker instead of direct jump
+          layout_strategy = "horizontal",
+          layout_config = {
+            preview_width = 0.6,
+            width = 0.95,
+            height = 0.9,
+          },
         })
       end, { desc = "Go to definition" })
       
@@ -116,8 +141,8 @@ return {
           layout_strategy = "horizontal",
           layout_config = {
             preview_width = 0.6,
-            width = 0.9,
-            height = 0.8,
+            width = 0.95,
+            height = 0.9,
           },
         })
       end, { desc = "Find references with preview" })

@@ -19,13 +19,20 @@ local netrw_mapping_group = augroup("NetrwMapping", { clear = true })
 autocmd("FileType", {
   group = netrw_mapping_group,
   pattern = "netrw",
-  callback = function()
-    -- Double-click to open files/directories
-    vim.keymap.set("n", "<2-LeftMouse>", "<CR>", { buffer = true, silent = true })
-    -- 'u' to go up one directory
-    vim.keymap.set("n", "u", "-<ESC>", { buffer = true, silent = true })
-    -- Single left-click to position cursor (in case it's needed)
-    vim.keymap.set("n", "<LeftMouse>", "<LeftMouse>", { buffer = true, silent = true })
+  callback = function(args)
+    -- Use vim.schedule to ensure mappings are set after netrw initializes
+    vim.schedule(function()
+      -- Try both keymap.set and cmd approaches
+      -- Double-click to open files/directories
+      vim.keymap.set("n", "<2-LeftMouse>", "<CR>", { buffer = args.buf, silent = true, nowait = true })
+      vim.cmd(string.format("nmap <buffer> <silent> <nowait> <2-LeftMouse> <CR>"))
+      
+      -- 'u' to go up one directory
+      vim.keymap.set("n", "u", "-<ESC>", { buffer = args.buf, silent = true })
+      
+      -- Single left-click to position cursor
+      vim.keymap.set("n", "<LeftMouse>", "<LeftMouse>", { buffer = args.buf, silent = true })
+    end)
   end,
 })
 

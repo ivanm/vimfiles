@@ -40,6 +40,10 @@ if vim.g.neovide then
   opt.cursorline = false      -- Disable cursorline for performance
   opt.cursorcolumn = false    -- Disable cursorcolumn for performance
   opt.relativenumber = false  -- Disable relative numbers for performance
+  
+  -- Font configuration for Neovide (moved here to ensure it loads)
+  opt.guifont = "monospace:h8"
+  vim.g.neovide_scale_factor = 0.8
 end
 
 -- Audio Feedback Configuration

@@ -3,8 +3,12 @@
 -- Neovide optimizations for better performance
 if vim.g.neovide then
   -- Font configuration
-  vim.o.guifont = "Inconsolata-dz\\ for\\ Powerline:h9"  -- Correct font name with escaped spaces
-  vim.g.neovide_scale_factor = 0.85  -- Scale down to 85% for smaller appearance
+  -- Try different approaches to set the font
+  vim.opt.guifont = "monospace:h8"  -- Generic monospace should always work
+  -- Also try setting it directly via vim.g
+  vim.g.guifont = "monospace:h8"
+  -- Scale factor for additional control
+  vim.g.neovide_scale_factor = 0.8  -- Make everything 80% of normal size
   
   -- Performance optimizations
   vim.g.neovide_refresh_rate = 60              -- Match your monitor refresh rate

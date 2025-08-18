@@ -3,7 +3,8 @@
 -- Neovide optimizations for better performance
 if vim.g.neovide then
   -- Font configuration
-  vim.o.guifont = "Inconsolata for Powerline:h9"  -- Reduced from h11 to h9
+  vim.o.guifont = "Inconsolata-dz\\ for\\ Powerline:h9"  -- Correct font name with escaped spaces
+  vim.g.neovide_scale_factor = 0.85  -- Scale down to 85% for smaller appearance
   
   -- Performance optimizations
   vim.g.neovide_refresh_rate = 60              -- Match your monitor refresh rate

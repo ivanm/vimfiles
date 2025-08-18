@@ -43,7 +43,7 @@ if vim.g.neovide then
   opt.relativenumber = false  -- Disable relative numbers for performance
   
   -- Font configuration
-  opt.guifont = "Inconsolata:h9"  -- Your preferred Inconsolata font
+  opt.guifont = "Inconsolata:h14"  -- Your preferred Inconsolata font
   vim.g.neovide_scale_factor = 0.85  -- Adjust this value to make it bigger or smaller
   
   -- Disable ALL animations and VFX for better performance
@@ -60,7 +60,7 @@ if vim.g.neovide then
   vim.g.neovide_floating_blur_amount_x = 0
   vim.g.neovide_floating_blur_amount_y = 0
   vim.g.neovide_floating_shadow = false
-  vim.g.neovide_transparency = 1.0             -- No transparency
+  -- vim.g.neovide_transparency = 1.0             -- No transparency
   
   -- Frame rate optimizations
   vim.g.neovide_refresh_rate = 60              -- Match your monitor refresh rate

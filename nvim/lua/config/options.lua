@@ -33,6 +33,15 @@ opt.ttimeoutlen = 0
 opt.updatetime = 300
 opt.signcolumn = "yes"
 
+-- Performance optimizations for Neovide
+if vim.g.neovide then
+  opt.lazyredraw = true       -- Don't redraw while executing macros
+  opt.synmaxcol = 300         -- Limit syntax highlighting to 300 columns
+  opt.cursorline = false      -- Disable cursorline for performance
+  opt.cursorcolumn = false    -- Disable cursorcolumn for performance
+  opt.relativenumber = false  -- Disable relative numbers for performance
+end
+
 -- Audio Feedback Configuration
 opt.errorbells = false
 opt.visualbell = false

@@ -1,4 +1,43 @@
 -- GUI-specific configuration for Neovim frontends
+
+-- Neovide optimizations for better performance
+if vim.g.neovide then
+  -- Font configuration
+  vim.o.guifont = "Inconsolata for Powerline:h11"
+  
+  -- Performance optimizations
+  vim.g.neovide_refresh_rate = 60              -- Match your monitor refresh rate
+  vim.g.neovide_refresh_rate_idle = 5          -- Lower refresh when idle
+  vim.g.neovide_no_idle = false                -- Allow idle optimizations
+  vim.g.neovide_fullscreen = false
+  vim.g.neovide_remember_window_size = true
+  
+  -- Disable animations for better performance
+  vim.g.neovide_cursor_animation_length = 0    -- Disable cursor animations
+  vim.g.neovide_cursor_trail_size = 0          -- Disable cursor trail
+  vim.g.neovide_cursor_antialiasing = false    -- Disable cursor antialiasing
+  vim.g.neovide_scroll_animation_length = 0    -- Disable scroll animations
+  
+  -- Visual effects (disable for performance)
+  vim.g.neovide_floating_blur_amount_x = 0
+  vim.g.neovide_floating_blur_amount_y = 0
+  vim.g.neovide_floating_shadow = false
+  vim.g.neovide_transparency = 1.0             -- No transparency
+  
+  -- Input settings
+  vim.g.neovide_input_use_logo = false
+  vim.g.neovide_input_macos_alt_is_meta = false
+  vim.g.neovide_hide_mouse_when_typing = false
+  
+  -- Rendering optimizations
+  vim.g.neovide_underline_stroke_scale = 1.0
+  vim.g.neovide_padding_top = 0
+  vim.g.neovide_padding_bottom = 0
+  vim.g.neovide_padding_right = 0
+  vim.g.neovide_padding_left = 0
+end
+
+-- Other GUI frontends
 if vim.fn.exists("g:GuiLoaded") == 1 then
   vim.cmd("GuiFont Inconsolata for Powerline:h11")
 end

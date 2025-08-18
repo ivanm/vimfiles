@@ -33,17 +33,44 @@ opt.ttimeoutlen = 0
 opt.updatetime = 300
 opt.signcolumn = "yes"
 
--- Performance optimizations for Neovide
+-- Neovide-specific optimizations
 if vim.g.neovide then
+  -- Performance optimizations
   opt.lazyredraw = true       -- Don't redraw while executing macros
   opt.synmaxcol = 300         -- Limit syntax highlighting to 300 columns
   opt.cursorline = false      -- Disable cursorline for performance
   opt.cursorcolumn = false    -- Disable cursorcolumn for performance
   opt.relativenumber = false  -- Disable relative numbers for performance
   
-  -- Font configuration for Neovide (moved here to ensure it loads)
+  -- Font configuration
   opt.guifont = "Inconsolata:h9"  -- Your preferred Inconsolata font
   vim.g.neovide_scale_factor = 0.85  -- Adjust this value to make it bigger or smaller
+  
+  -- Disable ALL animations and VFX for better performance
+  vim.g.neovide_cursor_vfx_mode = ""                -- CRITICAL: Disable ALL cursor particles/VFX
+  vim.g.neovide_cursor_animation_length = 0         -- Disable cursor movement animations
+  vim.g.neovide_cursor_trail_size = 1.0             -- Set to 1.0 for immediate cursor jump (no lag)
+  vim.g.neovide_cursor_antialiasing = false         -- Disable cursor antialiasing
+  vim.g.neovide_cursor_animate_in_insert_mode = false  -- No animation in insert mode
+  vim.g.neovide_cursor_animate_command_line = false    -- No animation in command line
+  vim.g.neovide_scroll_animation_length = 0         -- Disable scroll animations
+  vim.g.neovide_position_animation_length = 0       -- Disable window position animations
+  
+  -- Visual effects (disable for performance)
+  vim.g.neovide_floating_blur_amount_x = 0
+  vim.g.neovide_floating_blur_amount_y = 0
+  vim.g.neovide_floating_shadow = false
+  vim.g.neovide_transparency = 1.0             -- No transparency
+  
+  -- Frame rate optimizations
+  vim.g.neovide_refresh_rate = 60              -- Match your monitor refresh rate
+  vim.g.neovide_refresh_rate_idle = 5          -- Lower refresh when idle
+  vim.g.neovide_no_idle = false                -- Allow idle optimizations
+  
+  -- Additional settings
+  vim.g.neovide_remember_window_size = true
+  vim.g.neovide_profiler = false                    -- Disable profiler
+  vim.g.neovide_confirm_quit = false                -- No quit confirmation
 end
 
 -- Audio Feedback Configuration

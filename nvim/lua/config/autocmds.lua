@@ -20,8 +20,12 @@ autocmd("FileType", {
   group = netrw_mapping_group,
   pattern = "netrw",
   callback = function()
-    vim.keymap.set("n", "<2-LeftMouse>", "<CR>", { buffer = true })
-    vim.keymap.set("n", "u", "-<ESC>", { buffer = true })
+    -- Double-click to open files/directories
+    vim.keymap.set("n", "<2-LeftMouse>", "<CR>", { buffer = true, silent = true })
+    -- 'u' to go up one directory
+    vim.keymap.set("n", "u", "-<ESC>", { buffer = true, silent = true })
+    -- Single left-click to position cursor (in case it's needed)
+    vim.keymap.set("n", "<LeftMouse>", "<LeftMouse>", { buffer = true, silent = true })
   end,
 })
 
